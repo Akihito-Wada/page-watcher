@@ -16,7 +16,6 @@ concurrency:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   watch:
@@ -45,6 +44,3 @@ jobs:
           git add state.json
           git commit -m "state: 新入生の通知済み ID を更新"
           git push
-
-      # 公開リポジトリは60日間動きがないと schedule が無効化されるため、API で延命する
-      - uses: gautamkrishnar/keepalive-workflow@v2
